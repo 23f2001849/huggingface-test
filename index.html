@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hugging Face API Testing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #response {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hugging Face API Testing</h1>
+        <button id="testApi">Test API</button>
+        <div id="response"></div>
+    </div>
+    <script>
+        document.getElementById('testApi').addEventListener('click', function() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://api.huggingface.co/', true);
+            xhr.onload = function() {
+                if (this.status == 200) {
+                    document.getElementById('response').textContent = 'API reachable: true';
+                } else {
+                    document.getElementById('response').textContent = 'API reachable: false';
+                }
+            }
+            xhr.onerror = function() {
+                document.getElementById('response').textContent = 'API reachable: false';
+            }
+            xhr.send();
+        });
+    </script>
+</body>
+</html>
